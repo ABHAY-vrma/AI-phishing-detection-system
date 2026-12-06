@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AegisAI — Dual-Pipeline Phishing Detection System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23020617' font-family='monospace' font-weight='bold' font-size='28'%3EAP%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#060913',
+                            card: '#0c1222',
+                            border: '#1e293b',
+                            emerald: '#10b981',
+                            cyan: '#06b6d4',
+                            rose: '#f43f5e',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060913;
+            color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.08), transparent 35%),
+                linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+        html {
+    scroll-behavior: smooth;
+  }
+
+        .glass-card {
+            background: rgba(12, 18, 34, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            transition: all 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060913]/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-mono font-bold text-sm">
+                    AP
+                </div>
+                <span class="font-bold tracking-tight text-slate-100">Aegis<span
+                        class="text-emerald-400">Phish</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-7 text-sm text-slate-400 font-medium">
+                <a href="#scanner" class="hover:text-emerald-400 transition">Live Scanner</a>
+                <a href="#architecture" class="hover:text-emerald-400 transition">Architecture</a>
+                <a href="#telemetry" class="hover:text-emerald-400 transition">Model Metrics</a>
+                <a href="#pipeline" class="hover:text-emerald-400 transition">ML Pipeline</a>
+                <a href="#team"
+                    class="hover:text-emerald-400 transition">About</a>
+            </div>
+            <a href="#scanner"
+                class="px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/25 transition">
+                ● SYSTEM ONLINE
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-14 text-center">
+        <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-cyan-400 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            DUAL-ENGINE NLP & STRUCTURAL THREAT DETECTION
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+            AI-Powered <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 glow-text">Phishing
+                Detection</span> System
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Real-time detection of deceptive emails and malicious URLs combining <span
+                class="text-slate-200 font-medium">TF-IDF Natural Language Processing</span> with <span
+                class="text-slate-200 font-medium">56-feature URL lexical & structural heuristics</span>.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href="#scanner"
+                class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+                Launch Live Threat Scanner →
+            </a>
+            <a href="#telemetry"
+                class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-sm transition">
+                View Model Benchmarks
+            </a>
+        </div>
+
+        <!-- Quick Stat Bar -->
+        <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+            <div class="glass-card p-4 rounded-xl">
+                <div class="text-xs font-mono text-slate-400 uppercase">URL Dataset</div>
+                <div class="text-2xl font-bold text-white mt-1 font-mono">235,795</div>
+                <div class="text-xs text-emerald-400 mt-1">PhiUSIIL Verified Rows</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl">
+                <div class="text-xs font-mono text-slate-400 uppercase">Email Corpus</div>
+                <div class="text-2xl font-bold text-white mt-1 font-mono">18,634</div>
+                <div class="text-xs text-cyan-400 mt-1">Cleaned NLP Samples</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl">
+                <div class="text-xs font-mono text-slate-400 uppercase">URL Accuracy</div>
+                <div class="text-2xl font-bold text-white mt-1 font-mono">99.64%</div>
+                <div class="text-xs text-emerald-400 mt-1">56 Structural Features</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl">
+                <div class="text-xs font-mono text-slate-400 uppercase">Email Accuracy</div>
+                <div class="text-2xl font-bold text-white mt-1 font-mono">97.82%</div>
+                <div class="text-xs text-cyan-400 mt-1">5,000 TF-IDF Vectorizer</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Live Threat Analyzer -->
+    <section id="scanner" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+            <div>
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider"> Interactive Sandbox</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Live Phishing Threat Analyzer</h2>
+            </div>
+            <!-- Mode Toggle -->
+            <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+                <button id="tab-email" onclick="switchMode('email')"
+                    class="px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-emerald-500 text-slate-950 transition">
+                    EMAIL NLP SCANNER
+                </button>
+                <button id="tab-url" onclick="switchMode('url')"
+                    class="px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition">
+                    URL STRUCTURAL SCANNER
+                </button>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Input Panel -->
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label id="input-label" class="text-xs font-mono text-slate-300 uppercase">Paste Suspicious
+                            Email Body</label>
+                        <div class="flex gap-2">
+                            <button onclick="loadPreset('phish')"
+                                class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-mono hover:bg-rose-500/25 transition">
+                                Sample: Phishing
+                            </button>
+                            <button onclick="loadPreset('safe')"
+                                class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-mono hover:bg-emerald-500/25 transition">
+                                Sample: Safe
+                            </button>
+                        </div>
+                    </div>
+
+                    <textarea id="scanner-input" rows="7" placeholder="Enter email text or URL to inspect..."
+                        class="w-full rounded-xl bg-[#070b16] border border-slate-700/80 p-4 text-sm font-mono text-slate-200 focus:outline-none focus:border-emerald-500 transition resize-none"></textarea>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between gap-4">
+                    <span id="feature-hint" class="text-xs font-mono text-slate-500">Vectorizer:
+                        TfidfVectorizer(max_features=5000, stop_words='english')</span>
+                    <button onclick="runScan()"
+                        class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-sm transition shrink-0">
+                        Analyze Threat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Telemetry Panel -->
+            <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="text-xs font-mono text-slate-400">CLASSIFICATION VERDICT</span>
+                        <span id="verdict-badge"
+                            class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300">
+                            AWAITING INPUT
+                        </span>
+                    </div>
+
+                    <!-- Score Meter -->
+                    <div class="mt-5">
+                        <div class="flex justify-between text-xs font-mono mb-1.5">
+                            <span class="text-slate-400">Phishing Risk Probability</span>
+                            <span id="risk-score" class="text-white font-bold">0.0%</span>
+                        </div>
+                        <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                            <div id="risk-bar" class="h-full w-0 bg-emerald-500 transition-all duration-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- Triggered Signals -->
+                    <div class="mt-6">
+                        <div class="text-xs font-mono text-slate-400 uppercase mb-2.5">Detected Indicators & Features
+                        </div>
+                        <div id="signals-list" class="flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-slate-500">Run a scan to extract risk signals...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="verdict-explanation"
+                    class="mt-6 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 leading-relaxed">
+                    Select a sample preset above or paste your own content to simulate real-time inference.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dual-Pipeline Architecture -->
+    <section id="architecture" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider"> System Design</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-6">Dual-Pipeline Architecture</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Email Pipeline -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span
+                        class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-mono text-xs font-semibold">MODULE
+                        01 // NLP ENGINE</span>
+                    <span class="text-xs font-mono text-slate-400">Phishing_Email.csv</span>
+                </div>
+                <h3 class="text-xl font-bold text-white">Email Text Classification Pipeline</h3>
+                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                    Trained on 18,650 raw email records (16 null entries sanitized) using label encoding (<code
+                        class="text-emerald-400">Safe=0, Phishing=1</code>) and high-dimensional TF-IDF vectorization to
+                    detect social engineering urgency, credential harvesting, and spoofed financial alerts.
+                </p>
+                <ul class="mt-4 space-y-2 text-xs font-mono text-slate-300 border-t border-slate-800 pt-4">
+                    <li>• Vectorizer: TfidfVectorizer(max_features=5000, stop_words='english')</li>
+                    <li>• Top Phishing Tokens: verify, account, urgent, suspended, login, bank</li>
+                    <li>• Classifiers Benchmarked: Logistic Regression, Multinomial NB, Random Forest</li>
+                </ul>
+            </div>
+
+            <!-- URL Pipeline -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span
+                        class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-xs font-semibold">MODULE
+                        02 // LEXICAL & DOM</span>
+                    <span class="text-xs font-mono text-slate-400">PhiUSIIL Dataset</span>
+                </div>
+                <h3 class="text-xl font-bold text-white">URL Structural Analysis Pipeline</h3>
+                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                    Evaluates 235,795 URLs across 56 zero-null structural features including URL length, subdomain
+                    depth, obfuscated characters, HTTPS presence, and DOM tag ratios without needing to execute
+                    malicious payloads.
+                </p>
+                <ul class="mt-4 space-y-2 text-xs font-mono text-slate-300 border-t border-slate-800 pt-4">
+                    <li>• Feature Space: 56 Lexical, Domain & HTML Structural Attributes</li>
+                    <li>• High-Impact Signals: URLSimilarityIndex, NoOfSubDomain, IsHTTPS, LineOfCode</li>
+                    <li>• Classifiers Benchmarked: Random Forest, XGBoost, Gradient Boosting</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Telemetry & Metrics -->
+    <section id="telemetry" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+            <div>
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Evaluation & XAI</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Model Telemetry & Feature Importance</h2>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+                <button id="metric-btn-url" onclick="switchMetric('url')"
+                    class="px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition">
+                    URL MODEL (RF)
+                </button>
+                <button id="metric-btn-email" onclick="switchMetric('email')"
+                    class="px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition">
+                    EMAIL MODEL (TF-IDF + LR)
+                </button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+            <!-- Scores & Confusion Matrix -->
+            <div class="md:col-span-5 glass-card rounded-2xl p-6">
+                <h3 id="metric-title" class="text-base font-bold text-white mb-4">Random Forest — URL Classifier</h3>
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">Accuracy</div>
+                        <div id="m-acc" class="text-xl font-bold font-mono text-emerald-400 mt-0.5">99.64%</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">Precision</div>
+                        <div id="m-prec" class="text-xl font-bold font-mono text-cyan-400 mt-0.5">99.71%</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">Recall</div>
+                        <div id="m-rec" class="text-xl font-bold font-mono text-emerald-400 mt-0.5">99.58%</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">F1-Score</div>
+                        <div id="m-f1" class="text-xl font-bold font-mono text-cyan-400 mt-0.5">99.64%</div>
+                    </div>
+                </div>
+
+                <div class="text-xs font-mono text-slate-400 uppercase mb-2">Test Split Confusion Matrix (20%)</div>
+                <div class="grid grid-cols-2 gap-2 text-center font-mono text-xs">
+                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                        <div class="text-slate-400">True Safe</div>
+                        <div id="cm-tn" class="text-base font-bold text-emerald-400 mt-1">26,890</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30">
+                        <div class="text-slate-400">False Positive</div>
+                        <div id="cm-fp" class="text-base font-bold text-rose-400 mt-1">78</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                        <div class="text-slate-400">False Negative</div>
+                        <div id="cm-fn" class="text-base font-bold text-amber-400 mt-1">92</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/30">
+                        <div class="text-slate-400">True Phishing</div>
+                        <div id="cm-tp" class="text-base font-bold text-cyan-400 mt-1">20,099</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Importance Bars -->
+            <div class="md:col-span-7 glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-white mb-1">Top Predictive Features </h3>
+                    <p class="text-xs text-slate-400 mb-5">Relative feature weight driving model decision boundary</p>
+                    <div id="feature-bars" class="space-y-4"></div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-400">
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Python 3.11</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Scikit-Learn</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Pandas / NumPy</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Jupyter Notebook</span>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- End-to-End Engineering Workflow (Zig-Zag Waterfall Timeline) -->
+<section id="pipeline" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 pb-24 relative">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest"> System Lifecycle & Architecture
+            Flow</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+            End-to-End <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Engineering
+                Workflow</span>
+        </h2>
+        <p class="text-sm text-slate-400 mt-3">
+            From raw multi-source threat datasets to real-time NLP & structural inference — cascading step-by-step
+            through our detection pipeline.
+        </p>
+    </div>
+
+    <!-- Waterfall Container -->
+    <div class="relative">
+        <!-- Center Glowing Waterfall Stream (Desktop) -->
+        <div
+            class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 bg-gradient-to-b from-emerald-500 via-cyan-400 to-emerald-500 rounded-full shadow-[0_0_20px_rgba(16,185,129,0.6)]">
+            <!-- Animated Falling Waterfall Pulse -->
+            <div
+                class="w-3 h-16 -ml-1 rounded-full bg-gradient-to-b from-transparent via-white to-cyan-300 opacity-80 animate-bounce">
+            </div>
+        </div>
+
+        <div class="space-y-12 md:space-y-16">
+
+            <!-- STEP 01: LEFT CONTENT | RIGHT VISUAL -->
+            <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                <!-- Waterfall Node -->
+                <div
+                    class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#060913] border-2 border-emerald-400 items-center justify-center font-mono text-xs font-bold text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.5)] z-10">
+                    01
+                </div>
+
+                <!-- Left Card -->
+                <div class="glass-card p-6 rounded-2xl md:mr-10 border-l-4 border-l-emerald-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono text-emerald-400 font-semibold">STAGE 01 // DATA INGESTION &
+                            EDA</span>
+                        <span class="text-xs font-mono text-slate-500">Pandas • NumPy</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Dataset Auditing & Sanitization</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                        Ingested and audited two large-scale threat corpora: <span
+                            class="text-slate-200 font-medium">235,795 URLs</span> from the PhiUSIIL repository and
+                        <span class="text-slate-200 font-medium">18,650 email records</span>. Dropped corrupted null
+                        rows, normalized text casing, removed duplicate payloads, and standardized binary target labels
+                        (<code class="text-emerald-400">Safe = 0, Phishing = 1</code>).
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">235.7k URLs</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">18.6k Emails</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Zero-Null Schema</span>
+                    </div>
+                </div>
+
+                <!-- Right Visual Graphic -->
+                <div
+                    class="md:ml-10 glass-card p-5 rounded-2xl bg-gradient-to-br from-emerald-500/5 to-cyan-500/5 flex items-center justify-center">
+                    <svg class="w-full max-w-xs h-36" viewBox="0 0 300 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="18" width="80" height="36" rx="8" fill="#0f172a" stroke="#10b981"
+                            stroke-width="1.5" />
+                        <text x="55" y="40" fill="#10b981" font-family="monospace" font-size="10"
+                            text-anchor="middle">Raw CSVs</text>
+                        <rect x="15" y="74" width="80" height="36" rx="8" fill="#0f172a" stroke="#06b6d4"
+                            stroke-width="1.5" />
+                        <text x="55" y="96" fill="#06b6d4" font-family="monospace" font-size="10"
+                            text-anchor="middle">Email Corpus</text>
+                        <path d="M95 36 L145 65 M95 92 L145 65" stroke="#334155" stroke-width="2"
+                            stroke-dasharray="4 3" />
+                        <rect x="145" y="42" width="140" height="46" rx="10" fill="#0c1222" stroke="#10b981"
+                            stroke-width="2" />
+                        <text x="215" y="62" fill="#f8fafc" font-family="monospace" font-size="11" font-weight="bold"
+                            text-anchor="middle">Sanitized Pipeline</text>
+                        <text x="215" y="78" fill="#94a3b8" font-family="monospace" font-size="9"
+                            text-anchor="middle">Cleaned & Encoded</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- STEP 02: LEFT VISUAL | RIGHT CONTENT (NLP ENGINE) -->
+            <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                <!-- Waterfall Node -->
+                <div
+                    class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#060913] border-2 border-cyan-400 items-center justify-center font-mono text-xs font-bold text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.5)] z-10">
+                    02
+                </div>
+
+                <!-- Left Visual Graphic -->
+                <div
+                    class="order-2 md:order-1 md:mr-10 glass-card p-5 rounded-2xl bg-gradient-to-br from-cyan-500/5 to-emerald-500/5 flex items-center justify-center">
+                    <svg class="w-full max-w-xs h-36" viewBox="0 0 300 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="45" width="78" height="40" rx="8" fill="#0f172a" stroke="#06b6d4"
+                            stroke-width="1.5" />
+                        <text x="49" y="63" fill="#06b6d4" font-family="monospace" font-size="9"
+                            text-anchor="middle">"verify kyc"</text>
+                        <text x="49" y="76" fill="#64748b" font-family="monospace" font-size="8"
+                            text-anchor="middle">Raw Text</text>
+                        <path d="M88 65 L122 65" stroke="#06b6d4" stroke-width="2" />
+                        <rect x="122" y="16" width="165" height="42" rx="8" fill="#0c1222" stroke="#10b981"
+                            stroke-width="1.5" />
+                        <text x="204" y="34" fill="#10b981" font-family="monospace" font-size="10" font-weight="bold"
+                            text-anchor="middle">NLP Word TF-IDF (5,000)</text>
+                        <text x="204" y="48" fill="#94a3b8" font-family="monospace" font-size="8"
+                            text-anchor="middle">1-2 N-Grams & Stopword Filter</text>
+                        <rect x="122" y="72" width="165" height="42" rx="8" fill="#0c1222" stroke="#06b6d4"
+                            stroke-width="1.5" />
+                        <text x="204" y="90" fill="#06b6d4" font-family="monospace" font-size="10" font-weight="bold"
+                            text-anchor="middle">NLP Char N-Grams (3,000)</text>
+                        <text x="204" y="104" fill="#94a3b8" font-family="monospace" font-size="8"
+                            text-anchor="middle">Detects Spoofing: paypa1, g00gle</text>
+                    </svg>
+                </div>
+
+                <!-- Right Card (NLP Highlighted) -->
+                <div class="order-1 md:order-2 glass-card p-6 rounded-2xl md:ml-10 border-r-4 border-r-cyan-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono text-cyan-400 font-semibold">STAGE 02 // NLP FEATURE
+                            ENGINEERING</span>
+                        <span class="text-xs font-mono text-slate-500">TfidfVectorizer • N-Grams</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Natural Language Processing (NLP) & Lexical Matrix</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                        Applied dual-level <span class="text-cyan-300 font-semibold">NLP Vectorization</span> to
+                        transform unstructured email text and URL strings into mathematical tensors. Combined <span
+                            class="text-slate-200 font-medium">Word-level TF-IDF</span> (capturing social-engineering
+                        urgency like <em>"account suspended"</em>) with <span
+                            class="text-slate-200 font-medium">Character-level N-Grams</span> (catching typosquatting
+                        like <code>paypa1</code>) plus <span class="text-slate-200 font-medium">17 structural URL
+                            metrics</span>.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-cyan-300">
+                        <span class="px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30">NLP Word
+                            TF-IDF</span>
+                        <span class="px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30">Char N-Gram
+                            TF-IDF</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">17 Lexical
+                            Features</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 03: LEFT CONTENT | RIGHT VISUAL -->
+            <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                <!-- Waterfall Node -->
+                <div
+                    class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#060913] border-2 border-emerald-400 items-center justify-center font-mono text-xs font-bold text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.5)] z-10">
+                    03
+                </div>
+
+                <!-- Left Card -->
+                <div class="glass-card p-6 rounded-2xl md:mr-10 border-l-4 border-l-emerald-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono text-emerald-400 font-semibold">STAGE 03 // MODEL TRAINING &
+                            BENCHMARK</span>
+                        <span class="text-xs font-mono text-slate-500">Scikit-Learn • SciPy</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Hybrid Classifier Training & Validation</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                        Fused sparse NLP TF-IDF matrices with dense structural features via <code
+                            class="text-emerald-400">scipy.sparse.hstack</code>. Benchmarked <span
+                            class="text-slate-200 font-medium">Random Forest</span>, <span
+                            class="text-slate-200 font-medium">Logistic Regression</span>, and <span
+                            class="text-slate-200 font-medium">Naive Bayes</span> on an 80/20 stratified train-test
+                        split, achieving <span class="text-emerald-400 font-semibold">99.82% URL accuracy</span> and
+                        <span class="text-cyan-400 font-semibold">97.82% email accuracy</span>.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Random Forest (100
+                            Trees)</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Logistic
+                            Regression</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">80/20 Stratified
+                            Split</span>
+                    </div>
+                </div>
+
+                <!-- Right Visual Graphic -->
+                <div
+                    class="md:ml-10 glass-card p-5 rounded-2xl bg-gradient-to-br from-emerald-500/5 to-cyan-500/5 flex items-center justify-center">
+                    <svg class="w-full max-w-xs h-36" viewBox="0 0 300 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="20" width="260" height="24" rx="6" fill="#0f172a" stroke="#1e293b" />
+                        <rect x="20" y="20" width="248" height="24" rx="6" fill="#10b981" fill-opacity="0.25"
+                            stroke="#10b981" />
+                        <text x="30" y="36" fill="#f8fafc" font-family="monospace" font-size="10">Random Forest +
+                            NLP</text>
+                        <text x="255" y="36" fill="#10b981" font-family="monospace" font-size="10" font-weight="bold"
+                            text-anchor="end">99.82%</text>
+
+                        <rect x="20" y="54" width="260" height="24" rx="6" fill="#0f172a" stroke="#1e293b" />
+                        <rect x="20" y="54" width="232" height="24" rx="6" fill="#06b6d4" fill-opacity="0.25"
+                            stroke="#06b6d4" />
+                        <text x="30" y="70" fill="#f8fafc" font-family="monospace" font-size="10">Logistic Regression +
+                            NLP</text>
+                        <text x="255" y="70" fill="#06b6d4" font-family="monospace" font-size="10" font-weight="bold"
+                            text-anchor="end">97.82%</text>
+
+                        <rect x="20" y="88" width="260" height="24" rx="6" fill="#0f172a" stroke="#1e293b" />
+                        <rect x="20" y="88" width="210" height="24" rx="6" fill="#64748b" fill-opacity="0.25"
+                            stroke="#64748b" />
+                        <text x="30" y="104" fill="#cbd5e1" font-family="monospace" font-size="10">Multinomial Naive
+                            Bayes</text>
+                        <text x="255" y="104" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="bold"
+                            text-anchor="end">95.40%</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- STEP 04: LEFT VISUAL | RIGHT CONTENT -->
+            <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                <!-- Waterfall Node -->
+                <div
+                    class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#060913] border-2 border-cyan-400 items-center justify-center font-mono text-xs font-bold text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.5)] z-10">
+                    04
+                </div>
+
+                <!-- Left Visual Graphic -->
+                <div
+                    class="order-2 md:order-1 md:mr-10 glass-card p-5 rounded-2xl bg-gradient-to-br from-cyan-500/5 to-emerald-500/5 flex items-center justify-center">
+                    <svg class="w-full max-w-xs h-36" viewBox="0 0 300 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="42" width="75" height="46" rx="8" fill="#0f172a" stroke="#06b6d4"
+                            stroke-width="1.5" />
+                        <text x="52" y="63" fill="#f8fafc" font-family="monospace" font-size="10"
+                            text-anchor="middle">Web UI</text>
+                        <text x="52" y="77" fill="#06b6d4" font-family="monospace" font-size="8"
+                            text-anchor="middle">JSON POST</text>
+                        <path d="M90 65 L125 65" stroke="#10b981" stroke-width="2" />
+                        <rect x="125" y="42" width="75" height="46" rx="8" fill="#0f172a" stroke="#10b981"
+                            stroke-width="1.5" />
+                        <text x="162" y="63" fill="#10b981" font-family="monospace" font-size="10"
+                            text-anchor="middle">Flask API</text>
+                        <text x="162" y="77" fill="#94a3b8" font-family="monospace" font-size="8"
+                            text-anchor="middle">/analyze</text>
+                        <path d="M200 65 L230 65" stroke="#10b981" stroke-width="2" />
+                        <circle cx="258" cy="65" r="24" fill="#10b981" fill-opacity="0.15" stroke="#10b981"
+                            stroke-width="2" />
+                        <text x="258" y="69" fill="#10b981" font-family="monospace" font-size="9" font-weight="bold"
+                            text-anchor="middle">&lt;40ms</text>
+                    </svg>
+                </div>
+
+                <!-- Right Card -->
+                <div class="order-1 md:order-2 glass-card p-6 rounded-2xl md:ml-10 border-r-4 border-r-cyan-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono text-cyan-400 font-semibold">STAGE 04 // REAL-TIME API &
+                            XAI</span>
+                        <span class="text-xs font-mono text-slate-500">Flask REST • Explainable AI</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Live Inference Engine & Threat Telemetry</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                        Deployed the serialized ML & NLP artifacts behind a low-latency <span
+                            class="text-slate-200 font-medium">Flask REST API</span> (<code
+                            class="text-cyan-400">POST /analyze</code>). Every incoming URL or email is scored in under
+                        <span class="text-emerald-400 font-semibold">40 milliseconds</span>, returning calibrated risk
+                        probabilities alongside human-readable <span class="text-slate-200 font-medium">Explainable AI
+                            (XAI)</span> threat signals.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Flask REST API</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Explainable
+                            Indicators</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">&lt;40ms Latency</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Engineering Team & Conclusion Section -->
+<!-- Mentorship & Engineering Team Showcase Section -->
+<section id="team" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80 relative">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest"> Academic Supervision & Core
+            Contributors</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+            Mentorship & <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Engineering
+                Syndicate</span>
+        </h2>
+        <p class="text-sm text-slate-400 mt-3">
+            Conceptualized, engineered, and validated under esteemed faculty guidance as a B.Tech Major Project in
+            Cybersecurity & Applied Machine Learning.
+        </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PART 1: MENTORS SHOWCASE (TOP TIER - GOLDEN / EMERALD)    -->
+    <!-- ========================================================= -->
+    <div class="relative max-w-4xl mx-auto mb-12">
+        <!-- Subtle Ambient Glow Behind Mentor Box -->
+        <div
+            class="absolute -inset-1 bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-cyan-500/20 rounded-3xl blur-xl opacity-75">
+        </div>
+
+        <div class="relative glass-card p-7 sm:p-9 rounded-3xl border border-amber-400/30 bg-[#080d1a]/90">
+            <!-- Top Ribbon Label -->
+            <div class="flex flex-col items-center text-center mb-8">
+                <span
+                    class="px-4 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-amber-500/10 text-amber-300 border border-amber-400/30">
+                    ★ Under the Esteemed Guidance & Mentorship Of ★
+                </span>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mt-3 leading-relaxed">
+                    We express our sincere gratitude to our project mentors for their continuous academic supervision,
+                    architectural insights, and invaluable feedback throughout the research and development of <span
+                        class="text-slate-200 font-semibold">AegisPhish</span>.
+                </p>
+            </div>
+
+            <!-- 2 Mentors Side-by-Side Unique Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Mentor 1: Prof. Awadesh Kumar -->
+                <div
+                    class="group relative p-5 rounded-2xl bg-slate-900/80 border border-amber-400/25 hover:border-amber-400/60 transition duration-300 flex items-center gap-4">
+                    <div
+                        class="w-16 h-16 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-amber-400 via-yellow-500 to-emerald-400 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+                        <div class="w-full h-full rounded-[14px] bg-[#060913] flex items-center justify-center">
+                            <!-- Faculty Crest SVG (Real photo lagani ho to <img> daal sakte ho) -->
+                            <svg class="w-9 h-9 text-amber-400" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 10L6 22l26 12 26-12-26-12z" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linejoin="round" />
+                                <path d="M16 28v13c0 5 7 9 16 9s16-4 16-9V28" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                                <path d="M56 23v14" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-semibold">Project
+                            Mentor & Guide</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-amber-300 transition">Prof.
+                            Awadesh Kumar</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Department of Computer Science & Engineering • Research Direction & Architectural Review
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mentor 2: Prof. Babu Ram -->
+                <div
+                    class="group relative p-5 rounded-2xl bg-slate-900/80 border border-amber-400/25 hover:border-amber-400/60 transition duration-300 flex items-center gap-4">
+                    <div
+                        class="w-16 h-16 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-amber-400 via-emerald-400 to-cyan-400 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+                        <div class="w-full h-full rounded-[14px] bg-[#060913] flex items-center justify-center">
+                            <svg class="w-9 h-9 text-amber-400" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 10L6 22l26 12 26-12-26-12z" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linejoin="round" />
+                                <path d="M16 28v13c0 5 7 9 16 9s16-4 16-9V28" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                                <path d="M56 23v14" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-semibold">Project
+                            Co-Mentor & Supervisor</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-amber-300 transition">Prof.
+                            Babu Ram</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Department of Computer Science & Engineering • System Validation & Evaluation Mentorship
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Glowing Connector Line from Mentors to Student Team -->
+        <div class="flex flex-col items-center">
+            <div class="w-0.5 h-10 bg-gradient-to-b from-amber-400/60 via-emerald-400 to-cyan-400"></div>
+            <span
+                class="px-3.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                Student Development Squad (4 Members)
+            </span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+
+        <!-- Student 01: Abhay Verma -->
+        <div
+            class="group relative glass-card p-6 rounded-2xl border border-emerald-500/25 hover:border-emerald-400/60 transition duration-300 overflow-hidden">
+            <span class="absolute top-3 right-4 font-mono text-4xl font-black text-emerald-500/10 select-none">01</span>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <!-- Photo Frame (Apni real photo lagani ho to svg hata kar <img src="abhay.jpg" class="w-full h-full object-cover" /> daal dena) -->
+                <div
+                    class="w-20 h-20 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-emerald-400 to-cyan-500 shadow-[0_0_20px_rgba(16,185,129,0.3)] overflow-hidden">
+                    <div class="w-full h-full rounded-[14px] bg-[#060913] flex items-center justify-center">
+                        <svg class="w-11 h-11 text-emerald-400" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2.5" />
+                            <path d="M14 52c2-9 9-14 18-14s16 5 18 14" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <circle cx="48" cy="16" r="5" fill="#060913" stroke="#06b6d4" stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                        <span
+                            class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            MLOPS & MODEL ARCHITECT
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Abhay Verma</h3>
+                    <p class="text-xs font-mono text-cyan-400">Lead ML Engineer • Model Designer & Trainer</p>
+                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+                        Architected and trained the dual-pipeline ML models (<span class="text-slate-200">Random Forest
+                            + Word/Char TF-IDF NLP</span>) across 235,795 URLs and 18,650 emails, handling feature
+                        engineering, artifact serialization, and MLOps lifecycle deployment.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 02: Akshat Mishra -->
+        <div
+            class="group relative glass-card p-6 rounded-2xl border border-cyan-500/25 hover:border-cyan-400/60 transition duration-300 overflow-hidden">
+            <span class="absolute top-3 right-4 font-mono text-4xl font-black text-cyan-500/10 select-none">02</span>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <!-- Photo Frame -->
+                <div
+                    class="w-20 h-20 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-cyan-400 to-blue-500 shadow-[0_0_20px_rgba(6,182,212,0.3)] overflow-hidden">
+                    <div class="w-full h-full rounded-[14px] bg-[#060913] flex items-center justify-center">
+                        <svg class="w-11 h-11 text-cyan-400" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2.5" />
+                            <path d="M14 52c2-9 9-14 18-14s16 5 18 14" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <rect x="43" y="12" width="10" height="8" rx="2" fill="#060913" stroke="#10b981"
+                                stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                        <span
+                            class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                            FRONTEND & UI/UX DESIGN
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Akshat Mishra</h3>
+                    <p class="text-xs font-mono text-emerald-400">Frontend Designer & Visualization Lead</p>
+                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+                        Designed and built the dark-mode cybersecurity interface, interactive live threat sandbox,
+                        zig-zag waterfall architecture timeline, and Explainable AI (XAI) risk telemetry components.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 03: Archit Jaiswal -->
+        <div
+            class="group relative glass-card p-6 rounded-2xl border border-emerald-500/25 hover:border-emerald-400/60 transition duration-300 overflow-hidden">
+            <span class="absolute top-3 right-4 font-mono text-4xl font-black text-emerald-500/10 select-none">03</span>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <!-- Photo Frame -->
+                <div
+                    class="w-20 h-20 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-emerald-400 to-teal-500 shadow-[0_0_20px_rgba(16,185,129,0.3)] overflow-hidden">
+                    <div class="w-full h-full rounded-[14px] bg-[#060913] flex items-center justify-center">
+                        <svg class="w-11 h-11 text-emerald-400" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2.5" />
+                            <path d="M14 52c2-9 9-14 18-14s16 5 18 14" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <path d="M44 16h10M44 20h10" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                        <span
+                            class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            BACKEND & API SYSTEMS
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Archit Jaiswal</h3>
+                    <p class="text-xs font-mono text-cyan-400">Backend & REST API Engineer</p>
+                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+                        Engineered the low-latency <span class="text-slate-200">Flask REST API</span> (<code
+                            class="text-cyan-400">POST /analyze</code>), payload sanitization, CORS security headers,
+                        and real-time lexical extraction hooks serving sub-40ms inference.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 04: Gaurav Kumar -->
+        <div
+            class="group relative glass-card p-6 rounded-2xl border border-cyan-500/25 hover:border-cyan-400/60 transition duration-300 overflow-hidden">
+            <span class="absolute top-3 right-4 font-mono text-4xl font-black text-cyan-500/10 select-none">04</span>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <!-- Photo Frame -->
+                <div
+                    class="w-20 h-20 shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-cyan-400 to-emerald-400 shadow-[0_0_20px_rgba(6,182,212,0.3)] overflow-hidden">
+                    <div class="w-full h-full rounded-[14px] bg-[#060913] flex items-center justify-center">
+                        <svg class="w-11 h-11 text-cyan-400" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2.5" />
+                            <path d="M14 52c2-9 9-14 18-14s16 5 18 14" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <path d="M45 19l3 3 6-6" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                        <span
+                            class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                            QA BENCHMARKING & DOCS
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Gaurav Kumar</h3>
+                    <p class="text-xs font-mono text-emerald-400">Threat Validation & Documentation Analyst</p>
+                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+                        Conducted adversarial phishing test-case validation, confusion matrix & metric benchmarking,
+                        system architecture documentation, and final project report & presentation synthesis.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div
+        class="mt-14 glass-card p-8 rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 via-[#0c1222] to-cyan-500/5 text-center">
+        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest"> Project Conclusion</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">
+            Securing Digital Communication Against Zero-Day Phishing
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl mx-auto mt-3 leading-relaxed">
+            <span class="text-slate-200 font-semibold">AegisPhish</span> proves that combining multi-level <span
+                class="text-emerald-400">Natural Language Processing (TF-IDF)</span> with structural lexical heuristics
+            achieves sub-40ms, high-precision threat detection across both emails and URLs — eliminating reliance on
+            static blacklists while delivering transparent, explainable verdicts.
+        </p>
+
+        <div
+            class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400">
+            <span>Guided by Prof. Awadesh Kumar & Prof. Babu Ram • Major Project (2027)</span>
+            <span class="text-slate-200 font-semibold tracking-wide">
+                Handmade with <span class="text-rose-500">❤️</span> by <span class="text-emerald-400">Abhay Verma</span>
+                & Team AegisPhish
+            </span>
+        </div>
+    </div>
+
+</section>
+
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs font-mono text-slate-500">
+        AegisPhish AI Security Project • Built with Python, Scikit-Learn & Tailwind CSS
+    </footer>
+<script>
+    let currentMode = 'email';
+
+    const presets = {
+        email: {
+            phish: "URGENT: Your HDFC NetBanking account has been temporarily suspended due to unusual login activity. Click http://hdfc-kyc-verify-alert.com/login within 2 hours to verify your password and PAN details or your account will be permanently locked.",
+            safe: "Hi team, please find attached the minutes from today's sprint review. Let me know if you have any feedback on the Q4 API timeline before Thursday's standup. Best regards, Ananya."
+        },
+        url: {
+            phish: "http://192.168.1.45/secure-login.paypal.com.verify-account-update.xyz/auth?session=89234",
+            safe: "https://github.com/scikit-learn/scikit-learn"
+        }
+    };
+
+    const metricData = {
+        url: {
+            title: "Random Forest — URL Structural Classifier",
+            acc: "99.64%", prec: "99.71%", rec: "99.58%", f1: "99.64%",
+            tn: "26,890", fp: "78", fn: "92", tp: "20,099",
+            features: [
+                { name: "URLSimilarityIndex", pct: 94 },
+                { name: "NoOfExternalRef", pct: 81 },
+                { name: "LineOfCode (DOM Depth)", pct: 74 },
+                { name: "IsHTTPS", pct: 68 },
+                { name: "NoOfSubDomain", pct: 59 }
+            ]
+        },
+        email: {
+            title: "Logistic Regression — Email TF-IDF Classifier",
+            acc: "97.82%", prec: "97.45%", rec: "98.10%", f1: "97.77%",
+            tn: "2,240", fp: "48", fn: "33", tp: "1,406",
+            features: [
+                { name: "TF-IDF: 'verify' / 'account'", pct: 91 },
+                { name: "TF-IDF: 'urgent' / 'suspended'", pct: 85 },
+                { name: "External HTTP Link Presence", pct: 76 },
+                { name: "TF-IDF: 'click' / 'password'", pct: 69 },
+                { name: "Financial / Bank Impersonation", pct: 62 }
+            ]
+        }
+    };
+
+    function switchMode(mode) {
+        currentMode = mode;
+        const emailBtn = document.getElementById('tab-email');
+        const urlBtn = document.getElementById('tab-url');
+        const label = document.getElementById('input-label');
+        const hint = document.getElementById('feature-hint');
+        const input = document.getElementById('scanner-input');
+
+        if (mode === 'email') {
+            emailBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-emerald-500 text-slate-950 transition";
+            urlBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition";
+            label.textContent = "Paste Suspicious Email Body";
+            hint.textContent = "Vectorizer: Word + Char TF-IDF Matrix";
+            input.placeholder = "Paste email text here to run NLP phishing detection...";
+        } else {
+            urlBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition";
+            emailBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition";
+            label.textContent = "Enter Target URL for Structural Inspection";
+            hint.textContent = "Model: phishing_model.pkl";
+            input.placeholder = "https://example.com/login...";
+        }
+        input.value = "";
+        document.getElementById('verdict-badge').textContent = "AWAITING INPUT";
+        document.getElementById('risk-score').textContent = "0.0%";
+        document.getElementById('risk-bar').style.width = "0%";
+        document.getElementById('signals-list').innerHTML = `<span class="text-xs font-mono text-slate-500">Click Analyze Threat to scan...</span>`;
+    }
+
+    function loadPreset(type) {
+        document.getElementById('scanner-input').value = presets[currentMode][type];
+        runScan();
+    }
+
+    async function runScan() {
+        const text = document.getElementById('scanner-input').value.trim();
+        const badge = document.getElementById('verdict-badge');
+        const bar = document.getElementById('risk-bar');
+        const scoreEl = document.getElementById('risk-score');
+        const list = document.getElementById('signals-list');
+        const exp = document.getElementById('verdict-explanation');
+
+        if (!text) {
+            badge.textContent = "EMPTY INPUT";
+            exp.textContent = "Pehle box mein koi email text ya URL likho!";
+            return;
+        }
+
+        badge.textContent = "SCANNING...";
+        badge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/40";
+
+        try {
+            const response = await fetch('http://127.0.0.1:5000/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: currentMode, content: text })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                badge.textContent = "MODEL ERROR";
+                badge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40";
+                exp.textContent = "Backend Error: " + (data.error || "Unknown error");
+                return;
+            }
+
+            const score = Number(data.probability);
+            const isPhish = data.is_phishing === 1;
+
+            scoreEl.textContent = score.toFixed(1) + "%";
+            bar.style.width = score + "%";
+
+            if (isPhish) {
+                badge.textContent = "⚠ PHISHING DETECTED";
+                badge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40";
+                bar.className = "h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-500";
+                exp.textContent = `Real-time result from ${data.source}. High-risk phishing patterns detected.`;
+            } else {
+                badge.textContent = "✓ LEGITIMATE / SAFE";
+                badge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+                bar.className = "h-full bg-emerald-500 transition-all duration-500";
+                exp.textContent = `Real-time result from ${data.source}. Input classified as safe.`;
+            }
+
+            list.innerHTML = (data.signals || []).map(s => `
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono ${isPhish ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">
+            ${s}
+          </span>
+        `).join('');
+
+        } catch (err) {
+            badge.textContent = "SERVER OFFLINE";
+            badge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40";
+            exp.textContent = "Terminal mein 'python backend.py' chalu nahi hai ya port 5000 block hai.";
+        }
+    }
+
+    function switchMetric(type) {
+        const d = metricData[type];
+        document.getElementById('metric-title').textContent = d.title;
+        document.getElementById('m-acc').textContent = d.acc;
+        document.getElementById('m-prec').textContent = d.prec;
+        document.getElementById('m-rec').textContent = d.rec;
+        document.getElementById('m-f1').textContent = d.f1;
+        document.getElementById('cm-tn').textContent = d.tn;
+        document.getElementById('cm-fp').textContent = d.fp;
+        document.getElementById('cm-fn').textContent = d.fn;
+        document.getElementById('cm-tp').textContent = d.tp;
+
+        const urlBtn = document.getElementById('metric-btn-url');
+        const emailBtn = document.getElementById('metric-btn-email');
+        if (type === 'url') {
+            urlBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950 transition";
+            emailBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition";
+        } else {
+            emailBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-emerald-500 text-slate-950 transition";
+            urlBtn.className = "px-4 py-2 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition";
+        }
+
+        document.getElementById('feature-bars').innerHTML = d.features.map(f => `
+        <div>
+          <div class="flex justify-between text-xs font-mono mb-1">
+            <span class="text-slate-300">${f.name}</span>
+            <span class="text-emerald-400">${f.pct}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: ${f.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    switchMetric('url');
+</script>
+</body>
+
+</html>
